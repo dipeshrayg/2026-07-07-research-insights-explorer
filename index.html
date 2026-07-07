@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <meta name='description' content='Explore research insights through cinematic data visualization'>
+    <title>Research Insights Explorer</title>
+    <style>
+        :root {
+            --bg-color: #0d0d0d;
+            --primary-color: #d4af37; /* Champagne Gold */
+            --font-family: 'Merriweather', serif;
+            --font-size-base: 16px;
+            --font-size-large: 24px;
+            --font-size-small: 12px;
+            --whitespace: 24px;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--primary-color);
+            font-family: var(--font-family);
+            font-size: var(--font-size-base);
+            overflow: hidden;
+        }
+
+        header {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            padding: var(--whitespace);
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 10;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: var(--font-size-large);
+            font-weight: normal;
+            color: var(--primary-color);
+        }
+
+        #controls {
+            position: absolute;
+            bottom: var(--whitespace);
+            left: var(--whitespace);
+            z-index: 10;
+            display: flex;
+            gap: 10px;
+        }
+
+        .control-button {
+            background-color: var(--primary-color);
+            color: var(--bg-color);
+            border: none;
+            padding: 10px 20px;
+            font-size: var(--font-size-base);
+            font-family: var(--font-family);
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            border-radius: 5px;
+        }
+
+        .control-button:hover {
+            background-color: #b08e2d; /* Darker champagne gold */
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .control-button:focus {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        canvas {
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 20px;
+            }
+
+            .control-button {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Research Insights Explorer</h1>
+    </header>
+
+    <div id='controls' aria-label='Visualization controls'>
+        <button id='zoom-in' class='control-button' aria-label='Zoom in on the visualization'>Zoom In</button>
+        <button id='zoom-out' class='control-button' aria-label='Zoom out of the visualization'>Zoom Out</button>
+        <button id='pan-left' class='control-button' aria-label='Pan the visualization left'>Pan Left</button>
+        <button id='pan-right' class='control-button' aria-label='Pan the visualization right'>Pan Right</button>
+    </div>
+
+    <canvas id='visualization' width='1920' height='1080' tabindex='-1' role='img' aria-label='Cinematic data visualization'></canvas>
+
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'></script>
+    <script src='script.js'></script>
+</body>
+</html>
